@@ -1,0 +1,134 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SteganographyApp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="780" d:DesignHeight="620"
+             x:Class="SteganographyApp.Views.EncodePageView"
+             x:DataType="vm:EncodePageViewModel">
+
+    <Grid RowDefinitions="Auto,*" Margin="32,28,32,28">
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,20">
+            <TextBlock Text="Encoder un message" FontSize="22"
+                       FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="Cachez un texte dans une image PNG via la technique LSB."
+                       Foreground="#6B7280" FontSize="13"/>
+        </StackPanel>
+
+        <!-- Two-column layout -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,24,*">
+
+            <!-- Left: Image preview -->
+            <Border Grid.Column="0" Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1">
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <TextBlock Grid.Row="0" Text="Image source"
+                               Foreground="#9CA3AF" FontSize="12" FontWeight="SemiBold"
+                               Margin="16,14,16,8"/>
+
+                    <!-- Preview area -->
+                    <Border Grid.Row="1" Margin="12,0,12,0" Background="#0F1117"
+                            CornerRadius="8" ClipToBounds="True" MinHeight="180">
+                        <Panel>
+                            <StackPanel IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNull}}"
+                                        VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                                <TextBlock Text="🖼" FontSize="40" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Aucune image sélectionnée"
+                                           Foreground="#4B5563" FontSize="12"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <Image Source="{Binding PreviewImage}"
+                                   IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Stretch="Uniform" Margin="8"/>
+                        </Panel>
+                    </Border>
+
+                    <!-- Pick button + capacity info -->
+                    <StackPanel Grid.Row="2" Margin="12,8,12,12" Spacing="6">
+                        <Button Content="Choisir une image…"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Click="OnPickInputImage"
+                                CornerRadius="8"/>
+                        <TextBlock IsVisible="{Binding InputImagePath, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Foreground="#6B7280" FontSize="11" HorizontalAlignment="Center">
+                            <Run Text="Capacité : "/>
+                            <Run Text="{Binding ImageCapacity}"/>
+                            <Run Text=" octets max"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Right: Form -->
+            <Border Grid.Column="2" Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="16">
+
+                    <!-- Message input -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Message secret" Foreground="#9CA3AF"
+                                   FontSize="12" FontWeight="SemiBold"/>
+                        <TextBox AcceptsReturn="True" TextWrapping="Wrap"
+                                 Height="140"
+                                 Text="{Binding Message}"
+                                 PlaceholderText="Entrez votre message ici…"
+                                 Background="#0F1117" Foreground="White"
+                                 BorderBrush="#2A2D3E" CornerRadius="8"
+                                 Padding="10"/>
+                    </StackPanel>
+
+                    <!-- Output path -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Fichier de sortie" Foreground="#9CA3AF"
+                                   FontSize="12" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="*,8,Auto">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding OutputImagePath}"
+                                     PlaceholderText="Chemin de sauvegarde…"
+                                     Background="#0F1117" Foreground="White"
+                                     BorderBrush="#2A2D3E" CornerRadius="8"
+                                     Padding="10"/>
+                            <Button Grid.Column="2" Content="…" Width="36"
+                                    HorizontalContentAlignment="Center"
+                                    CornerRadius="8"
+                                    Click="OnPickOutputFile"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Encode button -->
+                    <Button Content="🔒  Encoder le message"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding EncodeCommand}"
+                            Background="#3D5AFE"
+                            Foreground="White"
+                            CornerRadius="8"
+                            Padding="0,12"
+                            FontSize="14" FontWeight="SemiBold"/>
+
+                    <!-- Status messages -->
+                    <Border IsVisible="{Binding HasStatus}"
+                            Background="#0F1117" CornerRadius="8" Padding="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock IsVisible="{Binding IsSuccess}"
+                                       Text="{Binding StatusMessage}"
+                                       TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#4ADE80"/>
+                            <TextBlock IsVisible="{Binding !IsSuccess}"
+                                       Text="{Binding StatusMessage}"
+                                       TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#F87171"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+
+</UserControl>

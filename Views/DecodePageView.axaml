@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SteganographyApp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="780" d:DesignHeight="620"
+             x:Class="SteganographyApp.Views.DecodePageView"
+             x:DataType="vm:DecodePageViewModel">
+
+    <Grid RowDefinitions="Auto,*" Margin="32,28,32,28">
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,20">
+            <TextBlock Text="Décoder un message" FontSize="22"
+                       FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="Extrayez un message caché dans une image PNG encodée avec LSB."
+                       Foreground="#6B7280" FontSize="13"/>
+        </StackPanel>
+
+        <!-- Two-column layout -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,24,*">
+
+            <!-- Left: Image preview -->
+            <Border Grid.Column="0" Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1">
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <TextBlock Grid.Row="0" Text="Image à analyser"
+                               Foreground="#9CA3AF" FontSize="12" FontWeight="SemiBold"
+                               Margin="16,14,16,8"/>
+
+                    <!-- Preview area -->
+                    <Border Grid.Row="1" Margin="12,0,12,0" Background="#0F1117"
+                            CornerRadius="8" ClipToBounds="True" MinHeight="180">
+                        <Panel>
+                            <StackPanel IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNull}}"
+                                        VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                                <TextBlock Text="🖼" FontSize="40" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Aucune image sélectionnée"
+                                           Foreground="#4B5563" FontSize="12"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <Image Source="{Binding PreviewImage}"
+                                   IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Stretch="Uniform" Margin="8"/>
+                        </Panel>
+                    </Border>
+
+                    <StackPanel Grid.Row="2" Margin="12,8,12,12">
+                        <Button Content="Choisir une image…"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Click="OnPickImage"
+                                CornerRadius="8"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Right: Result -->
+            <Border Grid.Column="2" Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="16">
+
+                    <!-- Decode button -->
+                    <Button Content="🔓  Décoder le message"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding DecodeCommand}"
+                            Background="#059669"
+                            Foreground="White"
+                            CornerRadius="8"
+                            Padding="0,12"
+                            FontSize="14" FontWeight="SemiBold"/>
+
+                    <!-- Decoded message display -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Message décodé" Foreground="#9CA3AF"
+                                   FontSize="12" FontWeight="SemiBold"/>
+                        <Border Background="#0F1117" CornerRadius="8"
+                                BorderBrush="#2A2D3E" BorderThickness="1"
+                                MinHeight="160" Padding="12">
+                            <ScrollViewer>
+                                <TextBlock Text="{Binding DecodedMessage}"
+                                           TextWrapping="Wrap"
+                                           Foreground="White" FontSize="13"
+                                           IsVisible="{Binding DecodedMessage,
+                                               Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Status -->
+                    <Border IsVisible="{Binding HasStatus}"
+                            Background="#0F1117" CornerRadius="8" Padding="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock IsVisible="{Binding IsSuccess}"
+                                       Text="{Binding StatusMessage}"
+                                       TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#4ADE80"/>
+                            <TextBlock IsVisible="{Binding !IsSuccess}"
+                                       Text="{Binding StatusMessage}"
+                                       TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#F87171"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+
+</UserControl>

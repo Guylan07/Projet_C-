@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SteganographyApp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="780" d:DesignHeight="620"
+             x:Class="SteganographyApp.Views.SettingsPageView"
+             x:DataType="vm:SettingsPageViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="40,32,40,40" Spacing="24">
+
+            <!-- Title -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="Paramètres" FontSize="22"
+                           FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Configurez le comportement de l'application."
+                           Foreground="#6B7280" FontSize="13"/>
+            </StackPanel>
+
+            <!-- Appearance section -->
+            <Border Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Apparence" Foreground="#9CA3AF"
+                               FontSize="12" FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Mode sombre" Foreground="White" FontSize="14"/>
+                            <TextBlock Text="Utilise un thème foncé pour l'interface"
+                                       Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding DarkMode}"
+                                      VerticalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Encoding section -->
+            <Border Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Encodage" Foreground="#9CA3AF"
+                               FontSize="12" FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Sauvegarder à côté de l'original"
+                                       Foreground="White" FontSize="14"/>
+                            <TextBlock Text="L'image encodée est créée dans le même dossier que l'original"
+                                       Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding SaveNextToSource}"
+                                      VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Separator Background="#2A2D3E"/>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Suffixe du fichier de sortie"
+                                   Foreground="White" FontSize="14"/>
+                        <TextBlock Text="Ajouté au nom de fichier lors de l'encodage (ex: image_encoded.png)"
+                                   Foreground="#6B7280" FontSize="12"/>
+                        <TextBox Text="{Binding DefaultOutputSuffix}"
+                                 MaxWidth="240" HorizontalAlignment="Left"
+                                 Background="#0F1117" Foreground="White"
+                                 BorderBrush="#2A2D3E" CornerRadius="8" Padding="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- About section -->
+            <Border Background="#12141F" CornerRadius="12"
+                    BorderBrush="#2A2D3E" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="À propos" Foreground="#9CA3AF"
+                               FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock Text="SteganoApp v1.0" Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="#6B7280" FontSize="13"
+                               Text="Application de stéganographie utilisant la technique LSB (Least Significant Bit) pour dissimuler des messages dans des images PNG. Développée en C# avec Avalonia UI."/>
+                    <TextBlock TextWrapping="Wrap" Foreground="#4B5563" FontSize="12"
+                               Text="Projet Cyber — App Desktop"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

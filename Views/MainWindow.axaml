@@ -1,0 +1,115 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SteganographyApp.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="620"
+        x:Class="SteganographyApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SteganographyApp"
+        MinWidth="800" MinHeight="500"
+        Width="1000" Height="640">
+
+    <Window.Styles>
+        <Style Selector="Button.nav">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#B0B8D0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#252840"/>
+        </Style>
+        <Style Selector="Button.nav.active /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3D5AFE"/>
+        </Style>
+        <Style Selector="Button.nav.active">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#0F1117">
+            <DockPanel>
+                <!-- App title -->
+                <Border DockPanel.Dock="Top" Padding="20,24,20,20"
+                        BorderBrush="#252840" BorderThickness="0,0,0,1">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="SteganoApp" FontSize="20"
+                                   FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Stéganographie LSB"
+                                   FontSize="11" Foreground="#6B7280"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Nav links -->
+                <StackPanel DockPanel.Dock="Top" Margin="12,16,12,0" Spacing="4">
+
+                    <Button Classes="nav"
+                            Classes.active="{Binding IsHomeActive}"
+                            Command="{Binding NavigateToCommand}"
+                            CommandParameter="home">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="⌂" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="Accueil" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="nav"
+                            Classes.active="{Binding IsEncodeActive}"
+                            Command="{Binding NavigateToCommand}"
+                            CommandParameter="encode">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="🔒" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="Encoder" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="nav"
+                            Classes.active="{Binding IsDecodeActive}"
+                            Command="{Binding NavigateToCommand}"
+                            CommandParameter="decode">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="🔓" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="Décoder" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="nav"
+                            Classes.active="{Binding IsSettingsActive}"
+                            Command="{Binding NavigateToCommand}"
+                            CommandParameter="settings">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="⚙" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="Paramètres" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+
+                <!-- Footer -->
+                <Border DockPanel.Dock="Bottom" Padding="20,12"
+                        BorderBrush="#252840" BorderThickness="0,1,0,0">
+                    <TextBlock Text="v1.0 — Cyber Project"
+                               FontSize="11" Foreground="#4B5563"/>
+                </Border>
+
+                <Panel/>
+            </DockPanel>
+        </Border>
+
+        <!-- Main content -->
+        <Border Grid.Column="1" Background="#1A1C2E">
+            <ContentControl Content="{Binding CurrentPage}"/>
+        </Border>
+
+    </Grid>
+</Window>

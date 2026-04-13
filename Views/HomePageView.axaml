@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SteganographyApp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="780" d:DesignHeight="620"
+             x:Class="SteganographyApp.Views.HomePageView"
+             x:DataType="vm:HomePageViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="40,40,40,40" Spacing="24">
+
+            <!-- Header -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Bienvenue dans SteganoApp"
+                           FontSize="28" FontWeight="Bold" Foreground="White"/>
+                <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="14"
+                           Text="Cachez ou retrouvez des messages secrets dans vos images grâce à la technique LSB (Least Significant Bit)."/>
+            </StackPanel>
+
+            <!-- Cards row -->
+            <Grid ColumnDefinitions="*,24,*" Margin="0,8,0,0">
+
+                <!-- Encoder card -->
+                <Border Grid.Column="0" Background="#12141F" CornerRadius="12"
+                        BorderBrush="#2A2D3E" BorderThickness="1" Padding="24">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🔒" FontSize="32"/>
+                        <TextBlock Text="Encoder un message" FontSize="16"
+                                   FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="13"
+                                   Text="Choisissez une image PNG, saisissez votre message secret, et l'application le dissimulera dans les bits les moins significatifs des pixels. L'image résultante sera visuellement identique à l'originale."/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Decoder card -->
+                <Border Grid.Column="2" Background="#12141F" CornerRadius="12"
+                        BorderBrush="#2A2D3E" BorderThickness="1" Padding="24">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🔓" FontSize="32"/>
+                        <TextBlock Text="Décoder un message" FontSize="16"
+                                   FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="13"
+                                   Text="Ouvrez une image contenant un message caché. L'application lira les bits de chaque pixel pour en extraire et reconstituer le message original encodé."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- LSB explanation card -->
+            <Border Background="#12141F" CornerRadius="12"
+                    BorderBrush="#3D5AFE" BorderThickness="1" Padding="24">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Comment fonctionne la technique LSB ?"
+                               FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="13">
+                        <Run Text="Une image PNG est composée de pixels, chacun ayant trois canaux de couleur : "/>
+                        <Run Text="Rouge, Vert et Bleu" FontWeight="SemiBold" Foreground="#60A5FA"/>
+                        <Run Text=". Chaque canal est encodé sur 8 bits (valeur de 0 à 255)."/>
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="13"
+                               Text="La technique LSB consiste à modifier uniquement le dernier bit (le moins significatif) de chaque canal pour y stocker un bit du message. Ce changement est imperceptible à l'œil nu — la différence de couleur ne représente qu'une variation de 1 sur 255."/>
+                    <TextBlock TextWrapping="Wrap" Foreground="#9CA3AF" FontSize="13"
+                               Text="Avec 3 bits modifiables par pixel, une image de 500×500 peut cacher environ 93 Ko de texte."/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
