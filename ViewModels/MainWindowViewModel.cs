@@ -5,6 +5,11 @@ namespace SteganographyApp.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
+    private readonly HomePageViewModel _homePage = new();
+    private readonly EncodePageViewModel _encodePage = new();
+    private readonly DecodePageViewModel _decodePage = new();
+    private readonly SettingsPageViewModel _settingsPage = new();
+
     [ObservableProperty]
     private ViewModelBase _currentPage;
 
@@ -13,7 +18,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public MainWindowViewModel()
     {
-        _currentPage = new HomePageViewModel();
+        _currentPage = _homePage;
     }
 
     public bool IsHomeActive     => ActiveNav == "home";
@@ -35,10 +40,10 @@ public partial class MainWindowViewModel : ViewModelBase
         ActiveNav = page;
         CurrentPage = page switch
         {
-            "encode"   => new EncodePageViewModel(),
-            "decode"   => new DecodePageViewModel(),
-            "settings" => new SettingsPageViewModel(),
-            _          => new HomePageViewModel(),
+            "encode"   => _encodePage,
+            "decode"   => _decodePage,
+            "settings" => _settingsPage,
+            _          => _homePage,
         };
     }
 }

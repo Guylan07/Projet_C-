@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SteganographyApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+22854434ba33fe2514cd13274ee82b155d582ab6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae7a30d35b4c7a6b61d7f7b997b3399167cfdc60")]
 [assembly: System.Reflection.AssemblyProductAttribute("SteganographyApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SteganographyApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

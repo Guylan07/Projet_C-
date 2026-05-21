@@ -89,6 +89,18 @@
                         </Border>
                     </StackPanel>
 
+                    <!-- Copy button -->
+                    <Button Content="📋  Copier le message"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Click="CopyToClipboard_Click"
+                            IsVisible="{Binding IsSuccess}"
+                            Background="#8B5CF6"
+                            Foreground="White"
+                            CornerRadius="8"
+                            Padding="0,10"
+                            FontSize="13"/>
+
                     <!-- Status -->
                     <Border IsVisible="{Binding HasStatus}"
                             Background="#0F1117" CornerRadius="8" Padding="12">

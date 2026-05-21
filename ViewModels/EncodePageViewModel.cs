@@ -35,6 +35,13 @@ public partial class EncodePageViewModel : ViewModelBase
 
     public Bitmap? PreviewImage => _previewBitmap;
 
+    public string CapacityLabel => $"{ImageCapacity} octets disponibles";
+
+    partial void OnImageCapacityChanged(int value)
+    {
+        OnPropertyChanged(nameof(CapacityLabel));
+    }
+
     partial void OnInputImagePathChanged(string? value)
     {
         _previewBitmap?.Dispose();
@@ -53,7 +60,6 @@ public partial class EncodePageViewModel : ViewModelBase
 
         OnPropertyChanged(nameof(PreviewImage));
 
-        // Auto-suggest output path
         if (!string.IsNullOrEmpty(value))
         {
             var dir = Path.GetDirectoryName(value) ?? string.Empty;

@@ -79,6 +79,9 @@
                                  Background="#0F1117" Foreground="White"
                                  BorderBrush="#2A2D3E" CornerRadius="8"
                                  Padding="10"/>
+                        <TextBlock Text="{Binding CapacityLabel}"
+                                   FontSize="11" Foreground="#6B7280"
+                                   HorizontalAlignment="Right" Margin="0,2,0,0"/>
                     </StackPanel>
 
                     <!-- Output path -->

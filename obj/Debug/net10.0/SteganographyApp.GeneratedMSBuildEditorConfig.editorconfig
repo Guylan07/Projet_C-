@@ -22,26 +22,26 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = SteganographyApp
-build_property.ProjectDir = C:\Users\thegu\OneDrive\Desktop\Projet-C-sharp\SteganographyApp\
+build_property.ProjectDir = C:\Users\maxim\Desktop\Projet_C-\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/App.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/Views/DecodePageView.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/Views/DecodePageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/Views/EncodePageView.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/Views/EncodePageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/Views/HomePageView.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/Views/HomePageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/Views/MainWindow.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/thegu/OneDrive/Desktop/Projet-C-sharp/SteganographyApp/Views/SettingsPageView.axaml]
+[C:/Users/maxim/Desktop/Projet_C-/Views/SettingsPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

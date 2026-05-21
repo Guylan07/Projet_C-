@@ -1,9 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core;
-using Avalonia.Data.Core.Plugins;
-using System.Linq;
 using Avalonia.Markup.Xaml;
+using Avalonia.Styling;
 using SteganographyApp.ViewModels;
 using SteganographyApp.Views;
 
@@ -11,6 +9,8 @@ namespace SteganographyApp;
 
 public partial class App : Application
 {
+    public static ThemeVariant CurrentTheme { get; set; } = ThemeVariant.Dark;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -27,5 +27,14 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    public static void SetTheme(ThemeVariant theme)
+    {
+        CurrentTheme = theme;
+        if (Current != null)
+        {
+            Current.RequestedThemeVariant = theme;
+        }
     }
 }

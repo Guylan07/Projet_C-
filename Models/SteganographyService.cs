@@ -79,10 +79,11 @@ public class SteganographyService
         bool lengthRead = false;
         int messageLength = 0;
         int totalBitsNeeded = 32;
+        bool done = false;
 
-        for (int y = 0; y < bitmap.Height; y++)
+        for (int y = 0; y < bitmap.Height && !done; y++)
         {
-            for (int x = 0; x < bitmap.Width; x++)
+            for (int x = 0; x < bitmap.Width && !done; x++)
             {
                 var pixel = bitmap.GetPixel(x, y);
                 bits.Add(pixel.Red & 1);
@@ -104,11 +105,10 @@ public class SteganographyService
                 }
 
                 if (lengthRead && bits.Count >= totalBitsNeeded)
-                    goto done;
+                    done = true;
             }
         }
 
-    done:
         if (!lengthRead || bits.Count < totalBitsNeeded)
             throw new Exception("Impossible de lire le message : données insuffisantes.");
 
@@ -124,7 +124,7 @@ public class SteganographyService
         return Encoding.UTF8.GetString(messageBytes);
     }
 
-    // Returns the maximum number of characters (ASCII) an image can hide.
+    // Returns the maximum number of characters (UTF-8 bytes) an image can hide.
     public static int GetCapacity(string imagePath)
     {
         using var bitmap = SKBitmap.Decode(imagePath);
